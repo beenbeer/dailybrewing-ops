@@ -143,7 +143,7 @@ async function loadSet(key) {
 
 async function loadLoads() {
   if (salesLoads) return salesLoads;
-  const {data, error} = await sb.from('data_loads').select('kind,loaded_at,ok').order('loaded_at', {ascending: false}).limit(30);
+  const {data, error} = await sb.from('data_loads').select('kind,loaded_at,ok,note').order('loaded_at', {ascending: false}).limit(30);
   return salesLoads = error ? [] : data;
 }
 
